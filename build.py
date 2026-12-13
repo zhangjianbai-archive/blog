@@ -36,6 +36,8 @@ catalog.insert(0, {k: roster[k] for k in ('slug', 'title', 'author', 'category',
 # Keep the two established homepage articles, followed only by newly submitted posts.
 HOME_FEATURED_SLUGS = (
     'qingshan-university-roster', 'congying-information-cocoon',
+    'xiao-zexi-confession',
+    'xingyunliushui-2016-letter', 'xiao-zexi-letter-response',
     'zhang-chengfeng-online-underworld', 'zhang-chengfeng-sexual-repression',
     'huang-chuanke-qianli-survey', 'huang-chuanke-world-first-claim',
 )
@@ -137,7 +139,7 @@ def sidebar():
         links = ''.join(f'<li><a href="{link("articles/"+a["slug"]+"/")}">{e(a["title"])}</a></li>' for a in selected)
         groups.append(f'<section><h2>{e(c["title"])}</h2><ul class="sidebar-bullets">{links}</ul></section>')
     return f'''<aside class="sidebar" aria-label="博客侧栏">
-<div class="sidebar-image-slot" role="img" aria-label="预留博客图片位置"><svg aria-hidden="true" width="36" height="30" viewBox="0 0 36 30" fill="none"><rect x="1" y="1" width="34" height="28" stroke="currentColor"/><circle cx="11" cy="9" r="3" stroke="currentColor"/><path d="M2 25L13 15L20 21L26 13L34 23" stroke="currentColor"/></svg></div>
+<div class="sidebar-image-slot"><img src="{link('assets/blog-photo.png')}" alt="博客配图" width="400" height="587" loading="lazy"></div>
 <section><h2>博客主要内容</h2><ul class="sidebar-bullets"><li>追问教育承诺与实际成果</li><li>呈现学堂里的学习与生活</li><li>讨论权威、服从与精神控制</li><li>记录质疑、删帖与舆论交锋</li><li>回望离开学堂后的经历</li><li>对照张健柏的言论与行动</li></ul></section>
 {''.join(groups)}
 <details class="sidebar-tags"><summary>合集标签</summary>{taxonomy(tags, "tags")}</details>
@@ -390,6 +392,21 @@ for a in articles:
         panel, remainder = custom_html.split('<div class="prose">', 1)
         article_body = panel + f'<article><header class="article-heading">{back}<h1 class="post-title article-title">{e(a["title"])}</h1>{metadata(a)}</header><div class="prose">' + remainder + '</article>'
         reading_side = None
+        if 'class="archive-comments"' in custom_html:
+            # Only source headings belong in the TOC; comment authors do not.
+            source_part = custom_html.split('<details', 1)[0]
+            custom_toc = '<a href="#article-text">正文</a>'
+            for index, heading in enumerate(re.finditer(r'<h([1-4])\b[^>]*>(.*?)</h\1>', source_part, re.S)):
+                label = unescape(re.sub(r'<[^>]+>', '', heading.group(2))).strip()
+                if label == '正文' or len(label) > 60:
+                    continue
+                anchor = f'archive-heading-{index}'
+                article_body = article_body.replace(heading.group(0), f'<span id="{anchor}"></span>'+heading.group(0), 1)
+                custom_toc += f'<a href="#{anchor}">{e(label)}</a>'
+            custom_toc += '<a href="#comments">知乎评论</a>'
+            article_body = article_body.replace('<div class="prose">', '<div class="prose"><span id="article-text"></span>', 1)
+            article_body += '<div class="reading-controls" aria-label="阅读工具"><button type="button" id="toggle-toc" aria-controls="reading-navigation" aria-expanded="false">目录</button><a href="#top" id="back-top">回到顶部 ↑</a></div>'
+            reading_side = '<aside id="reading-navigation" class="sidebar article-sidebar" aria-label="本文侧栏"><section class="toc"><h2>目录</h2>'+custom_toc+'</section></aside>'
     url=ORIGIN+link('articles/'+a['slug']+'/')
     description=' '.join(a.get('excerpt',[])) or a['title']
     schema={'@context':'https://schema.org','@type':'BlogPosting','headline':a['title'],'url':url,'mainEntityOfPage':url,'description':description,'inLanguage':'zh-CN','author':{'@type':'Person','name':a['author']}}
