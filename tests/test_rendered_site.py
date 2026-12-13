@@ -148,7 +148,7 @@ class RenderedSite(unittest.TestCase):
                 schema = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S).group(1))
                 self.assertEqual(schema['headline'], article['title'])
                 if (ROOT/'content/custom-articles'/(article['slug']+'.html')).exists():
-                    if article['slug'] == 'klein-wang-xinchang-thinking':
+                    if article['slug'] == 'wang-xinchang-thinking':
                         self.assertIn('id="complaints"', html)
                         self.assertIn('class="source-comments"', html)
                     else:

@@ -1,7 +1,5 @@
 # 张健柏档案馆（博客介绍）
 
-[**Klein**](https://www.zhihu.com/people/klein-63-33)
-
 16 人赞同了该文章
 
 ## **一、引子**

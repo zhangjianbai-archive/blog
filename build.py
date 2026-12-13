@@ -335,7 +335,7 @@ def paragraph_html(p):
 # These existing, verbatim subheadings were checked in the article. Do not
 # infer headings from arbitrary paragraph length or rewrite their wording.
 reading_subheadings = {
-    'klein-my-path-through-new-education': {
+    'my-path-through-new-education': {
         '① 双重思想（double think）': 3,
         '② 圣君情节（cult of personality）': 3,
         '③ 基于真实数据的忽悠（Lying with statistics）': 3,

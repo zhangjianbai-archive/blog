@@ -1,8 +1,8 @@
 <!--ARCHIVE-META
 {
-  "slug": "klein-my-path-through-new-education",
+  "slug": "my-path-through-new-education",
   "title": "我从新教育一路走来的成长之路",
-  "author": "Klein",
+  "author": "",
   "source": "11.网友文章合集.docx",
   "source_start": 0,
   "source_end": 62,
@@ -26,7 +26,7 @@
 
 <!-- 原文开始 -->
 
-作者：Klein
+
 
 ## 引子：
 

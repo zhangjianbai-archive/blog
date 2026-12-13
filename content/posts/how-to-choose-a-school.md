@@ -1,8 +1,8 @@
 <!--ARCHIVE-META
 {
-  "slug": "klein-how-to-choose-a-school",
+  "slug": "how-to-choose-a-school",
   "title": "家长该如何选择新教育学堂？",
-  "author": "Klein",
+  "author": "",
   "source": "11.网友文章合集.docx",
   "source_start": 62,
   "source_end": 123,
@@ -26,7 +26,7 @@
 
 <!-- 原文开始 -->
 
-作者：Klein
+
 
 ## 写在前面：
 

@@ -2,7 +2,7 @@
 {
   "slug": "collection-11-0441",
   "title": "清一山长是谁--新浪博客考古",
-  "author": "Klein",
+  "author": "",
   "source": "11.网友文章合集.docx",
   "source_start": 441,
   "source_end": 521,
@@ -26,7 +26,7 @@
 
 <!-- 原文开始 -->
 
-作者：Klein
+
 
 ## 引子：
 
